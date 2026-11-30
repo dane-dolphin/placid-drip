@@ -45,6 +45,9 @@ def get_context(context):
 		{"name": row.batch, "title": title}
 		for row, title in zip(invite.batches, invites.batch_titles(invite))
 	]
+	# Where the "go on" button leads once the invite is accepted.
+	context.landing_url = invites.landing_path_for([row.batch for row in invite.batches])
+	context.landing_label = _("Start the course") if "/courses/" in context.landing_url else _("Go to my batches")
 	context.login_url = "/login?redirect-to=" + quote(f"/invite?key={key}", safe="")
 
 	user = frappe.session.user

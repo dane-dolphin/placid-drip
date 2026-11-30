@@ -213,6 +213,20 @@ def _invite_email_body(invite, titles: list[str]) -> str:
 	"""
 
 
+def landing_path_for(batches: list[str]) -> str:
+	"""Where someone who has just accepted an invite should go.
+
+	One batch: its first course, ready to start - the same page a join link opens.
+	Several: the list of their batches, since no single course is the obvious one.
+	"""
+	from placid_drip import batch_links
+
+	batches = [b for b in batches if b]
+	if len(batches) == 1:
+		return batch_links.landing_path(batches[0])
+	return "/lms/batches"
+
+
 def batch_titles(invite) -> list[str]:
 	return [frappe.db.get_value("LMS Batch", row.batch, "title") or row.batch for row in invite.batches]
 

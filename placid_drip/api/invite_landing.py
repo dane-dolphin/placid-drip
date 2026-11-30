@@ -74,6 +74,6 @@ def accept(key: str, batches=None):
 	if isinstance(batches, str):
 		batches = [batches]
 
-	invites.accept(invite, user, batches)
+	chosen = invites.accept(invite, user, batches)
 
-	return {"batches": invites.batch_titles(invite), "redirect_to": "/lms/batches"}
+	return {"batches": invites.batch_titles(invite), "redirect_to": invites.landing_path_for(chosen)}

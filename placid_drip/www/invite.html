@@ -93,7 +93,7 @@
 			<div id="invite-done" hidden>
 				<p class="invite-intro">{{ _("You're in. You have joined:") }}</p>
 				<ul class="invite-batches invite-joined"></ul>
-				<a class="btn btn-primary btn-block" href="/lms/batches">{{ _("Go to my batches") }}</a>
+				<a class="btn btn-primary btn-block invite-continue" href="{{ landing_url }}">{{ landing_label }}</a>
 			</div>
 
 		{% elif mode == "accepted" %}
@@ -101,7 +101,7 @@
 			<ul class="invite-batches">
 				{% for b in batches %}<li>{{ b.title }}</li>{% endfor %}
 			</ul>
-			<a class="btn btn-primary btn-block" href="/lms/batches">{{ _("Go to my batches") }}</a>
+			<a class="btn btn-primary btn-block" href="{{ landing_url }}">{{ landing_label }}</a>
 
 		{% elif mode == "login" %}
 			<p class="invite-intro">{{ message }}</p>
@@ -413,6 +413,16 @@ frappe.ready(function () {
 					li.textContent = title;
 					list.appendChild(li);
 				});
+				// The person may have joined only some of the batches offered, so
+				// the server says where to go rather than the page guessing.
+				const next = done.querySelector(".invite-continue");
+				const target = data.message.redirect_to;
+				if (next && target) {
+					next.href = target;
+					next.textContent = target.includes("/courses/")
+						? __("Start the course")
+						: __("Go to my batches");
+				}
 				acceptForm.hidden = true;
 				done.hidden = false;
 				return;
